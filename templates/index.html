@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}IntelliPool | Shared journeys, smarter routes{% endblock %}
+{% block content %}
+<section class="home-hero row align-items-center g-4">
+ <div class="col-lg-7 home-copy"><span class="eyebrow">SMARTER COMMUTES. SHARED COSTS.</span>
+  <h1>Every journey is better <span>together.</span></h1>
+  <p class="lead">Find practical carpool matches using shared route segments, departure-time compatibility, seat availability and estimated detour. Share the ride, track your bookings and make every commute count.</p>
+  <div class="d-flex gap-2 flex-wrap"><a class="btn btn-light btn-lg" href="{{ url_for('register') }}">Get started&nbsp; →</a><a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Sign in</a></div>
+  <div class="home-hero-points"><span>Route-aware matching</span><span>Driver approval</span><span>Transparent fare sharing</span></div>
+ </div>
+ <div class="col-lg-5 home-visual" aria-label="Animated taxi illustration">
+  <div class="orbit-ring"></div><div class="cab-glow"></div><div class="cab-logo"><span class="cab-icon" aria-hidden="true">🚕</span></div>
+  <div class="floating-pin">✦ YOUR NEXT RIDE, SIMPLIFIED</div><div class="road-track"></div><div class="mini-cab" aria-hidden="true">🚖</div>
+ </div>
+</section>
+<section class="row g-3 mt-4">
+ <div class="col-md-4"><div class="feature-card home-feature"><div class="feature-icon">↗</div><h5>Route overlap</h5><p>Discover rides that share a useful part of the driver's route, even when starting points differ.</p></div></div>
+ <div class="col-md-4"><div class="feature-card home-feature"><div class="feature-icon">⌁</div><h5>Detour control</h5><p>Estimate additional distance and prioritize convenient matches with less disruption.</p></div></div>
+ <div class="col-md-4"><div class="feature-card home-feature"><div class="feature-icon">₹</div><h5>Cost optimization</h5><p>Split estimated trip expenses across occupants and show the passenger's share.</p></div></div>
+</section>
+{% endblock %}

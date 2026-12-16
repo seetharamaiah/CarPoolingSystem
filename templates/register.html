@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Create account | IntelliPool{% endblock %}{% block content %}
+<section class="auth-layout"><div class="auth-story register-story"><span class="eyebrow eyebrow-light">MOVE TOGETHER</span><h1>One route.<br><span>More possibilities.</span></h1><p>Join a smarter commuting community. Offer an available seat or discover a ride that fits your route.</p><div class="story-points"><div><b>↗</b><span>Connect with nearby routes</span></div><div><b>₹</b><span>Share travel expenses</span></div><div><b>✓</b><span>Manage every booking</span></div></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
+<div class="auth-card auth-card-modern"><div class="auth-icon">＋</div><span class="eyebrow">JOIN INTELLIPOOL</span><h2>Create your account</h2><p class="muted mb-4">A few details and you are ready to ride.</p>
+<form method="post" action="{{ url_for('register') }}" novalidate>
+ <div class="mb-3"><label for="name">Full name</label><input id="name" class="form-control" name="name" required maxlength="100" autocomplete="name" placeholder="Your full name"></div>
+ <div class="mb-3"><label for="email">Email address</label><input id="email" class="form-control" type="email" name="email" required autocomplete="email" placeholder="name@example.com"></div>
+ <div class="mb-3"><label for="phone">Phone number <span class="optional-label">(optional)</span></label><input id="phone" class="form-control" name="phone" maxlength="20" autocomplete="tel" placeholder="Mobile number"></div>
+ <div class="mb-4"><label for="password">Password</label><input id="password" class="form-control" type="password" name="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"><div class="form-text">Use at least 8 characters.</div></div>
+ <button type="submit" class="btn btn-primary btn-lg w-100 submit-btn">Create account <span>→</span></button>
+</form><p class="text-center mt-4 mb-0 muted">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div></section>{% endblock %}

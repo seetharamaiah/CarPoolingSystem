@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Sign in | IntelliPool{% endblock %}{% block content %}
+<section class="auth-layout"><div class="auth-story"><span class="eyebrow eyebrow-light">YOUR JOURNEY STARTS HERE</span><h1>Better routes.<br><span>Shared journeys.</span></h1><p>Find commuters travelling your way, split the cost and make every kilometre count.</p><div class="story-points"><div><b>01</b><span>Smart route matching</span></div><div><b>02</b><span>Fair cost sharing</span></div><div><b>03</b><span>Time-aware journeys</span></div></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div></div>
+<div class="auth-card auth-card-modern"><div class="auth-icon">↗</div><span class="eyebrow">WELCOME BACK</span><h2>Sign in to your account</h2><p class="muted mb-4">Continue planning smarter shared journeys.</p>
+<form method="post" action="{{ url_for('login') }}" novalidate>
+ <div class="mb-3"><label for="email">Email address</label><input id="email" class="form-control" type="email" name="email" required autocomplete="username" placeholder="name@example.com"></div>
+ <div class="mb-4"><label for="password">Password</label><input id="password" class="form-control" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"></div>
+ <button type="submit" class="btn btn-primary btn-lg w-100 submit-btn">Sign in <span>→</span></button>
+</form><p class="text-center mt-4 mb-0 muted">New to IntelliPool? <a href="{{ url_for('register') }}">Create an account</a></p>
+<div class="admin-hint"><b>Administrator demo access</b><div class="hint-row"><span>Email</span><code>admin@carpool.com</code></div><div class="hint-row"><span>Password</span><code>Admin@123</code></div><small>Change this default password before deployment.</small></div>
+</div></section>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My offered rides | IntelliPool{% endblock %}
+{% block content %}
+<section class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3">
+  <div><span class="eyebrow">DRIVER WORKSPACE</span><h2>Manage your offered rides</h2><p class="muted mb-0">Review every trip you have published, update details or remove a ride when it is no longer available.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('create_ride') }}">＋ Offer a new ride</a>
+</section>
+<div class="panel panel-elevated"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="mb-1">Your ride listings</h5><span class="muted small">{{ rides|length }} ride(s) in your account</span></div><span class="soft-chip">Changes are saved to your account</span></div>
+<div class="table-responsive"><table class="table modern-table align-middle"><thead><tr><th>ROUTE</th><th>DEPARTURE</th><th>SEATS</th><th>REQUESTS</th><th>STATUS</th><th>MANAGE</th></tr></thead><tbody>
+{% for r in rides %}<tr><td><b>{{ r.source }} → {{ r.destination }}</b><small class="d-block muted">Trip #{{ r.id }}{% if r.route %} · via {{ r.route }}{% endif %}</small></td><td>{{ r.departure|replace('T',' ') }}</td><td><span class="seat-pill">{{ r.available_seats }}/{{ r.total_seats }}</span></td><td>{{ r.pending_requests }} pending · {{ r.accepted_requests }} accepted/completed</td><td>{% if r.status == 'active' %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-secondary">{{ r.status|title }}</span>{% endif %}</td><td>{% if r.status == 'active' %}<div class="d-flex flex-wrap gap-2"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_ride',ride_id=r.id) }}">Edit</a><form method="post" action="{{ url_for('delete_ride',ride_id=r.id) }}" onsubmit="return confirm('Remove this ride? Pending requests will also be cancelled.');"><button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form></div>{% else %}<span class="muted">No actions</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="text-center muted py-5">You have not offered any rides yet. Publish your first ride to get started.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="alert alert-info mt-3">For passenger safety, a ride with an accepted or completed booking cannot be edited or deleted. You can still manage rides that have only pending requests; those requests are automatically cancelled if the ride is changed or removed.</div>
+{% endblock %}
